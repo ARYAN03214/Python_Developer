@@ -48,3 +48,34 @@ Create category folder if not exists
 Move file to correct folder
 Handle duplicates
 Log all actions
+
+# Task 2
+
+🔐 Full Working Process of Password Manager
+🟢 Step 1: Install Required Library
+
+In Colab, first run:
+
+!pip install cryptography
+
+👉 This installs the encryption library used for AES-256 security
+
+🟢 Step 2: Run the Main Code
+Execute the full Python code cell
+Program will start like:
+🔐 PASSWORD MANAGER (COLAB VERSION)
+Enter Master Password:
+
+🟢 Step 3: Enter Master Password
+This is your main key
+Used to:
+Encrypt data
+Decrypt data
+
+🟢 Step 4: Menu Options Appear
+1. Add Entry
+2. Get Entry
+3. List Entries
+4. Delete Entry
+5. Exit
+🔄 Detailed Flow of Each Operation
