@@ -79,3 +79,124 @@ Decrypt data
 4. Delete Entry
 5. Exit
 🔄 Detailed Flow of Each Operation
+
+
+
+ Task 3: Web Scraper with Proxy Rotation – Process
+ 
+🔹 1. Problem Understanding
+Websites block bots using:
+IP tracking
+Rate limiting (429 error)
+CAPTCHAs
+
+Goal: Build a scraper that avoids detection and extracts data reliably
+🔹 2. System Architecture Overview
+
+The system is divided into modules:
+
+Proxy Manager
+Request Handler
+CAPTCHA Solver
+Data Extractor
+Retry & Stealth System
+
+
+🔹 3. Step-by-Step Working Process
+🟢 Step 1: Proxy Collection & Management
+Collect proxies (free/paid)
+Store them in a proxy pool
+Check:
+Speed (latency)
+Availability
+Remove or blacklist bad proxies
+
+👉 Output: Valid rotating proxy list
+
+🟢 Step 2: Request Initialization
+Select:
+Random proxy
+Random User-Agent
+Create HTTP request using requests
+
+👉 This helps mimic real users
+
+🟢 Step 3: Send Request via Proxy
+Request sent like:
+requests.get(url, proxies=proxy, headers=headers)
+Website sees:
+Different IP
+Different browser
+
+👉 Reduces chance of blocking
+
+🟢 Step 4: Response Handling
+Check response:
+✅ 200 → Success
+❌ 403 → Blocked
+❌ 429 → Too many requests
+If failed:
+Retry using new proxy
+🟢 Step 5: CAPTCHA Detection
+Check if page contains:
+“captcha”
+“verify you are human”
+
+👉 If detected:
+
+Send CAPTCHA to solving API (e.g., 2Captcha)
+Get solution token
+🟢 Step 6: CAPTCHA Solving
+Workflow:
+Send CAPTCHA image/sitekey
+Wait for solution
+Resubmit request with solution
+
+👉 Bypasses bot protection
+
+🟢 Step 7: Data Extraction
+Use BeautifulSoup
+soup = BeautifulSoup(html, "html.parser")
+Extract:
+Title
+Price
+Links
+
+👉 Convert into structured format (JSON/CSV)
+
+🟢 Step 8: Retry Mechanism (Resilience)
+If request fails:
+Retry automatically
+Use exponential backoff
+
+👉 Example:
+
+1st retry → wait 2 sec
+2nd retry → wait 4 sec
+3rd retry → wait 8 sec
+🟢 Step 9: Proxy Blacklisting
+If proxy fails multiple times:
+Remove from pool
+
+👉 Improves success rate
+
+🟢 Step 10: Stealth Optimization
+Add:
+Random delays
+Header rotation
+Session handling
+
+👉 Mimics human behavior
+
+🟢 Step 11: Data Storage
+Save output:
+JSON
+CSV
+Database
+
+Example:
+
+{
+  "title": "Product Name",
+  "price": "500"
+}
