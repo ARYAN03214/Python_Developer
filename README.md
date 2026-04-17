@@ -82,7 +82,7 @@ Decrypt data
 
 
 
- Task 3: Web Scraper with Proxy Rotation – Process
+# Task 3: Web Scraper with Proxy Rotation – Process
  
 🔹 1. Problem Understanding
 Websites block bots using:
